@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerMate Navbar</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">CareerMate</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Discover & Decide</a></li>
+      <li><a href="#">Learn & Plan</a></li>
+      <li><a href="#">Prepare & Perform</a></li>
+      <li class="login-mobile"><a href="#">Login</a></li>
+    </ul>
+
+    <div class="login-desktop">
+      <a href="#" class="login-btn">Login</a>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      ☰
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Find Your Perfect Career Path with <span>CareerMate</span></h1>
+      <p>Discover. Learn. Succeed. All in one place.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn primary">Take the Career Quiz</a>
+        <a href="#" class="btn secondary">Explore Careers</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <video autoplay loop muted playsinline class="hero-video">
+        <source src="img/Web_Illustration_Request_Fulfilled.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-column">
+      <div class="feature-media">
+        <img src="img/1st.png" alt="Discover" />
+      </div>
+      <h3>🎯 Discover & Decide</h3>
+      <p>Take quizzes, explore careers</p>
+      <br>
+      <a href="#" class="btn primary">Discover Now</a>
+      <br>
+      <div class="arrow next-arrow">→</div>
+      <br>
+    </div>
+
+    <div class="feature-column">
+      <div class="feature-media">
+        <img src="img/2nd.png" alt="Learn" />
+      </div>
+      <h3>📘 Learn & Plan</h3>
+      <p>Guided resources, AI chatbot</p>
+      <br>
+      <a href="#" class="btn primary">Start Learning</a>
+      <br>
+      <div class="arrow next-arrow">→</div>
+      <br>
+    </div>
+
+    <div class="feature-column last">
+      <div class="feature-media">
+        <img src="img/3rd.png" alt="Prepare" />
+      </div>
+      <h3>🚀 Prepare & Perform</h3>
+      <p>Resume checker, mock interviews</p>
+      <br>
+      <a href="#" class="btn primary">Start Preparing</a>
+      <br>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+  <div class="hiw-left">
+    <img id="hiw-image" src="img/steps.png" alt="Step Image" />
+
+  </div>
+
+  <div class="hiw-right">
+    <div class="step" data-step="1">
+      <div class="step-title">Step 1: Quiz Your Interests</div>
+      <div class="step-desc">Answer a short quiz about your interests</div>
+    </div>
+
+    <div class="step" data-step="2">
+      <div class="step-title">Step 2: Smart Recommendations</div>
+      <div class="step-desc">Get career recommendations tailored to you</div>
+    </div>
+
+    <div class="step" data-step="3">
+      <div class="step-title">Step 3: Learn with Curated Resources</div>
+      <div class="step-desc">Learn required skills using hand-picked resources</div>
+    </div>
+
+    <div class="step" data-step="4">
+      <div class="step-title">Step 4: Track Your Progress</div>
+      <div class="step-desc">See your learning journey and stay motivated</div>
+    </div>
+
+    <div class="step" data-step="5">
+      <div class="step-title">Step 5: Get Career Ready</div>
+      <div class="step-desc">Prepare with mock interviews and resume tips</div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2>Success Stories from Our Students</h2>
+  <div class="testimonial-container">
+    <div class="testimonial-wrapper" id="testimonialWrapper">
+      <!-- 6 Testimonial Cards -->
+      <div class="testimonial-card">
+        <p>"CareerMate helped me figure out I love UX design!"</p>
+        <h4>– Priya S., Design Student</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"I landed my first internship thanks to their mock interviews."</p>
+        <h4>– Rohan M., CS Undergrad</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"I had no clue about careers. Now I’m on track to become a Data Analyst."</p>
+        <h4>– Ayesha K., Economics Student</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"The resume checker gave me the confidence I needed."</p>
+        <h4>– Arjun P., MBA Aspirant</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"It was like having a mentor 24/7. Loved the resources!"</p>
+        <h4>– Sneha R., Engineering Fresher</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"Taking the quiz showed me careers I’d never even considered."</p>
+        <h4>– Kunal D., School Student</h4>
+      </div>
+    </div>
+    <!-- Arrows -->
+    <button class="testimonial-arrow left" id="prevBtn">&#10094;</button>
+    <button class="testimonial-arrow right" id="nextBtn">&#10095;</button>
+  </div>
+</section>
+
+<section class="cta-section-banner">
+  <div class="cta-section-content">
+    <h1>Start Your Career Journey Today</h1>
+    <p>Take the first step towards your future with CareerMate.</p>
+    <div class="cta-section-buttons">
+      <button class="cta-section-btn primary">Get Started</button>
+      <button class="cta-section-btn secondary">Take Quiz</button>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-col about">
+      <h2>CareerMate</h2>
+      <p>Your trusted companion for discovering the right career path and skills.</p>
+    </div>
+    
+    <div class="footer-col links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 CareerMate. All rights reserved.</p>
+  </div>
+</footer>
+
+
+</body>
+
+</html>
