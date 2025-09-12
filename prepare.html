@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CareerMate — Phase 3: Prepare & Perform</title>
+  <style>
+    :root {
+      --bg: #071026;
+      --panel: #0b1226;
+      --muted: #94a3b8;
+      --text: #e6eef8;
+      --accent: #22d3ee;
+      --accent2: #a78bfa;
+      --good: #34d399;
+      --card: #081426;
+      --glass: rgba(255,255,255,0.03);
+      --shadow: 0 6px 18px rgba(2,6,23,0.6);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;font-family:Inter, system-ui, Segoe UI, Roboto, Arial;background:radial-gradient(800px 600px at 10% 10%, rgba(167,139,250,.06), transparent), radial-gradient(900px 700px at 90% 90%, rgba(34,211,238,.04), transparent), var(--bg);color:var(--text);
+    }
+
+    .container{max-width:1150px;margin:24px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#041028;font-weight:800}
+    h1{margin:0;font-size:1.15rem}
+    .muted{color:var(--muted);font-size:.95rem}
+
+    .panel{background:linear-gradient(180deg,#071426,#071826);border-radius:14px;padding:16px;margin-top:16px;border:1px solid rgba(255,255,255,.03)}
+
+    .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .control{background:#081427;border-radius:10px;padding:8px;border:1px solid rgba(255,255,255,.02);display:flex;align-items:center;gap:8px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent2));border:none;color:#041028;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.03);color:var(--text)}
+
+    .layout{display:grid;grid-template-columns:1fr 420px;gap:16px;margin-top:12px}
+    @media (max-width:1000px){.layout{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg,#071427,#071826);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,.02)}
+
+    .section-title{display:flex;justify-content:space-between;align-items:center}
+    .small{font-size:.85rem;color:var(--muted)}
+
+    /* Resume Analyzer */
+    .resume-drop{border:1px dashed var(--glass);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+    .resume-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .tag{background:#0d2236;padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:600}
+
+    /* Mock interview */
+    .chat{display:flex;flex-direction:column;height:360px}
+    .messages{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:10px}
+    .msg{max-width:80%;padding:10px;border-radius:10px}
+    .msg.user{background:#072034;align-self:flex-end}
+    .msg.bot{background:#0a2740}
+    .chat-input{display:flex;gap:8px;padding:8px;border-top:1px solid rgba(255,255,255,.02)}
+    textarea{resize:none;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.02);background:#071427;color:var(--text)}
+
+    /* Timeline & resources */
+    .timeline .step{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.02);margin-bottom:8px}
+    .when{min-width:70px;font-weight:700;color:var(--muted)}
+
+    .progress{height:12px;background:#061627;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.02)}
+    .progress .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--good));transition:width .4s ease}
+
+    /* Forum */
+    .qa-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+    .qa-item{background:#071827;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.02)}
+    .qa-meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;margin-top:6px}
+
+    footer{margin-top:18px;color:var(--muted);font-size:.85rem;text-align:center}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo">CM</div>
+        <div>
+          <h1>CareerMate — Phase 3: Prepare & Perform</h1>
+          <div class="muted">Get interview-ready: resumes, AI mock interviews, mentors, and community support</div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="careerSelect" class="small" style="margin-right:6px">Choose career</label>
+          <select id="careerSelect"></select>
+        </div>
+        <button class="btn" id="startResume">Open Resume Analyzer</button>
+        <button class="btn ghost" id="openMentor">Mentor Booking</button>
+      </div>
+    </header>
+
+    <div class="panel">
+      <div class="layout">
+        <main>
+          <!-- Resume Analyzer -->
+          <div id="resumeCard" class="card">
+            <div class="section-title"><h3 style="margin:0">📝 Resume Analyzer</h3><div class="small">Upload PDF & get instant tips</div></div>
+
+            <div style="margin-top:12px" class="resume-drop" id="dropArea">
+              <div class="small">Drop or choose a PDF resume</div>
+              <input type="file" id="resumeFile" accept="application/pdf" style="display:none" />
+              <div style="display:flex;gap:8px"><button class="btn" id="pickResume">Choose file</button><button class="btn ghost" id="analyzeResume">Analyze (AI)</button></div>
+              <div id="resumeInfo" class="resume-meta"></div>
+            </div>
+
+            <div id="resumeFeedback" style="margin-top:12px"></div>
+            <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="downloadFeedback">Download Feedback</button><button class="btn ghost" id="resetResume">Reset</button></div>
+          </div>
+
+          <!-- Mock Interview -->
+          <div class="card" style="margin-top:12px">
+            <div class="section-title"><h3 style="margin:0">🎙️ Mock Interview (AI)</h3><div class="small">Practice & get scored</div></div>
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+              <label class="control small">Type: <select id="interviewType" style="margin-left:8px"><option value="tech">Tech</option><option value="business">Business</option><option value="govt">Government</option></select></label>
+              <button class="btn" id="startInterview">Start Session</button>
+            </div>
+
+            <div class="chat" style="margin-top:10px">
+              <div class="messages" id="messages"></div>
+              <div class="chat-input">
+                <textarea id="chatInput" rows="2" placeholder="Answer the current question or ask the AI..." ></textarea>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <button class="btn" id="sendChat">Send</button>
+                  <button class="btn ghost" id="evalAnswer">Get AI Evaluation</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="evalReport" style="margin-top:8px"></div>
+          </div>
+
+          <!-- Community Forum -->
+          <div class="card" style="margin-top:12px">
+            <div class="section-title"><h3 style="margin:0">💬 Community Q&A</h3><div class="small">Ask & help peers</div></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="qaInput" placeholder="Ask a question..." style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.02);background:#071427;color:var(--text)" />
+              <button class="btn" id="postQa">Post</button>
+            </div>
+            <div class="qa-list" id="qaList"></div>
+          </div>
+
+        </main>
+
+        <aside>
+          <div class="card">
+            <div class="section-title"><h4 style="margin:0">📚 Quick Resources</h4><div class="small">Tailored suggestions</div></div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+              <a class="tag" href="#" id="resResume">Resume checklist</a>
+              <a class="tag" href="#" id="resInterview">Top interview questions</a>
+              <a class="tag" href="#" id="resMentor">How to pick a mentor</a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <div class="section-title"><h4 style="margin:0">🗓️ Mentorship Booking</h4><div class="small">Connect 1:1 (Calendly)</div></div>
+            <div style="margin-top:8px">
+              <!-- Placeholder: embed your Calendly link here -->
+              <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.03);background:#071827;padding:8px">
+                <div class="small">Embed your Calendly or provide link below</div>
+                <a id="calendlyLink" class="tag" style="display:inline-block;margin-top:8px" href="https://calendly.com/">Open Calendly</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <div class="section-title"><h4 style="margin:0">📈 Progress</h4><div class="small">Resume & interview stats</div></div>
+            <div style="margin-top:8px">
+              <div class="small">Resume score</div>
+              <div class="progress" style="margin-top:6px"><div class="fill" id="resumeScoreFill"></div></div>
+              <div class="small" style="margin-top:8px">Interview rating</div>
+              <div class="progress" style="margin-top:6px"><div class="fill" id="interviewScoreFill"></div></div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+
+   
+
+  <script>
+    /* ==========================
+       Data & Local Storage Keys
+       ========================== */
+    const careers = [
+      {id:'ux', career:'UI/UX Designer'},
+      {id:'se', career:'Software Engineer'},
+      {id:'dm', career:'Digital Marketer'}
+    ];
+
+    const RESUME_KEY = 'cm_phase3_resume_v1';
+    const QA_KEY = 'cm_phase3_qa_v1';
+
+    /* ==========================
+       Helpers & DOM refs
+       ========================== */
+    const careerSelect = document.getElementById('careerSelect');
+    const startResume = document.getElementById('startResume');
+    const pickResume = document.getElementById('pickResume');
+    const resumeFile = document.getElementById('resumeFile');
+    const analyzeResume = document.getElementById('analyzeResume');
+    const resumeInfo = document.getElementById('resumeInfo');
+    const resumeFeedback = document.getElementById('resumeFeedback');
+    const downloadFeedback = document.getElementById('downloadFeedback');
+    const resetResume = document.getElementById('resetResume');
+
+    const messages = document.getElementById('messages');
+    const chatInput = document.getElementById('chatInput');
+    const sendChat = document.getElementById('sendChat');
+    const startInterview = document.getElementById('startInterview');
+    const interviewType = document.getElementById('interviewType');
+    const evalAnswer = document.getElementById('evalAnswer');
+    const evalReport = document.getElementById('evalReport');
+
+    const qaInput = document.getElementById('qaInput');
+    const postQa = document.getElementById('postQa');
+    const qaList = document.getElementById('qaList');
+
+    const resumeScoreFill = document.getElementById('resumeScoreFill');
+    const interviewScoreFill = document.getElementById('interviewScoreFill');
+
+    function lsGet(key,d=null){try{return JSON.parse(localStorage.getItem(key))??d}catch(e){return d}}
+    function lsSet(key,val){localStorage.setItem(key,JSON.stringify(val))}
+
+    /* ==========================
+       Populate UI
+       ========================== */
+    function populateCareers(){careerSelect.innerHTML='';careers.forEach(c=>careerSelect.appendChild(new Option(c.career,c.id)));}
+    populateCareers();
+
+    /* ==========================
+       Resume upload & light parsing
+       ========================== */
+    pickResume.addEventListener('click',()=>resumeFile.click());
+    resumeFile.addEventListener('change',()=>{
+      const f = resumeFile.files[0]; if(!f) return; resumeInfo.innerHTML = `<div class="tag">${f.name}</div><div class="small">${Math.round(f.size/1024)} KB • ${f.type}</div>`; lsSet(RESUME_KEY,{name:f.name,size:f.size,time:Date.now()});
+    });
+
+    analyzeResume.addEventListener('click',async()=>{
+      const f = resumeFile.files[0]; if(!f) return alert('Choose a PDF resume first');
+
+      // Basic client-side acknowledgement — you should wire this to your server that calls the AI
+      resumeFeedback.innerHTML = '<div class="small">Analyzing resume... (local light parse + optional AI)</div>';
+
+      // SIMPLE local heuristics: check presence of common sections by reading text if PDF.js available, otherwise do name/size checks
+      try{
+        // try to extract text using PDF.js if loaded; otherwise fallback
+        const text = await extractTextFromPDF(f).catch(()=>null);
+        const feedback = [];
+        if(text){
+          const hasContact = /@|phone|tel|contact/ig.test(text);
+          const hasSkills = /skills|technologies|skills:/ig.test(text);
+          const hasExp = /experience|worked|employment|projects/ig.test(text);
+          if(!hasContact) feedback.push('No clear contact info found. Add email or phone in header.');
+          if(!hasSkills) feedback.push('Add a Skills section listing tools & languages.');
+          if(!hasExp) feedback.push('Include a Projects/Experience section with measurable outcomes.');
+          if(feedback.length===0) feedback.push('Basic checks passed — good structure detected.');
+
+          // simple scoring
+          const score = 50 + (hasContact?10:0) + (hasSkills?20:0) + (hasExp?20:0);
+          resumeScoreFill.style.width = Math.min(score,100)+'%';
+          resumeFeedback.innerHTML = `<div class="small">Local feedback:</div><ul style="margin-top:6px">${feedback.map(f=>`<li>${f}</li>`).join('')}</ul><div class="small" style="margin-top:8px">Resume score: ${score}% (local heuristic)</div>`;
+
+          // Optionally call AI if you have backend
+          // callAIForResume(text) // uncomment to enable server-side AI analysis
+        } else {
+          resumeFeedback.innerHTML = '<div class="small">Could not parse PDF text locally. To use full AI-powered analysis, connect a server endpoint that accepts the file and runs OCR/PDF parsing + AI.</div>';
+        }
+
+      }catch(err){resumeFeedback.innerHTML = '<div class="small">Error analyzing resume: '+err.message+'</div>'}
+    });
+
+    downloadFeedback.addEventListener('click',()=>{
+      const html = resumeFeedback.innerHTML || '<div>No feedback yet</div>';
+      const blob = new Blob([`<html><body>${html}</body></html>`],{type:'text/html'});
+      const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='resume-feedback.html'; a.click(); URL.revokeObjectURL(url);
+    });
+    resetResume.addEventListener('click',()=>{resumeFile.value='';resumeInfo.innerHTML='';resumeFeedback.innerHTML='';resumeScoreFill.style.width='0%';lsSet(RESUME_KEY,null)});
+
+    /* ==========================
+       Lightweight PDF text extraction (optional)
+       Uses PDF.js if included by user; otherwise returns null
+       ========================== */
+    async function extractTextFromPDF(file){
+      // If user included PDF.js on the page, it will expose window.pdfjsLib
+      if(!window.pdfjsLib) return null;
+      const arrayBuffer = await file.arrayBuffer();
+      const uint8 = new Uint8Array(arrayBuffer);
+      const loadingTask = window.pdfjsLib.getDocument({data:uint8});
+      const doc = await loadingTask.promise; let full='';
+      for(let i=1;i<=doc.numPages;i++){const page = await doc.getPage(i);const txt = await page.getTextContent();full += txt.items.map(it=>it.str+' ').join(' ')}
+      return full;
+    }
+
+    /* ==========================
+       Mock Interview flow
+       ========================== */
+    let currentQuestion = null;
+    const questions = {
+      tech: [
+        'Explain the difference between a process and a thread.',
+        'How would you design a URL shortening service? (high-level)'
+      ],
+      business: [
+        'How would you increase user acquisition for a new app?',
+        'Walk me through a case where you improved a process.'
+      ],
+      govt: [
+        'Describe a time you worked with limited resources to achieve a goal.',
+        'How do you prioritize tasks when everything is urgent?'
+      ]
+    };
+
+    startInterview.addEventListener('click',()=>{
+      const type = interviewType.value; const q = questions[type][0]; currentQuestion = q; appendMsg(q,'bot'); evalReport.innerHTML='';
+    });
+
+    sendChat.addEventListener('click',()=>{
+      const val = chatInput.value.trim(); if(!val) return; appendMsg(val,'user'); chatInput.value='';
+      // basic auto-feedback: if user answers a current question, run a heuristic evaluation
+      if(currentQuestion){const score = heuristicEvaluateAnswer(val); showLocalEval(score);}
+    });
+
+    evalAnswer.addEventListener('click',async()=>{
+      const lastUser = Array.from(messages.querySelectorAll('.msg.user')).pop(); if(!lastUser) return alert('No user answer to evaluate');
+      const text = lastUser.textContent;
+      appendMsg('Evaluating answer with AI...', 'bot');
+
+      try{
+        // Call your AI backend that evaluates answers (recommended). This is a placeholder that shows how to call /api/ai
+        const payload = {type:'evaluate_answer', question:currentQuestion, answer:text};
+        const res = await callAIBackend(payload);
+        // res should contain {score: number, feedback: string}
+        if(res && typeof res.score !== 'undefined'){
+          showAIResult(res);
+        } else {
+          appendMsg('AI did not return a structured evaluation. Showing local heuristic result instead.','bot');
+          const score = heuristicEvaluateAnswer(text); showLocalEval(score);
+        }
+      }catch(err){appendMsg('AI evaluation failed: '+err.message,'bot')}
+    });
+
+    function heuristicEvaluateAnswer(text){
+      // Simple heuristics: length, presence of action verbs, STAR keywords
+      const lenScore = Math.min(30, Math.floor(text.split(' ').length));
+      const starWords = /(situation|task|action|result|achieved|led|created|improved)/i.test(text) ? 30 : 0;
+      const clarity = /\.|,|then|first|next/.test(text) ? 20 : 10;
+      const score = lenScore + starWords + clarity; return Math.min(100,score);
+    }
+
+    function showLocalEval(score){
+      interviewScoreFill.style.width = score + '%'; evalReport.innerHTML = `<div class="small">Local evaluation: ${score}% — Try to include measurable results and structure your answer (STAR).</div>`;
+    }
+
+    function showAIResult(res){
+      interviewScoreFill.style.width = (res.score||0) + '%'; evalReport.innerHTML = `<div class="small">AI score: ${res.score}%</div><div style="margin-top:8px">${res.feedback||''}</div>`;
+    }
+
+    /* ==========================
+       Chat helpers
+       ========================== */
+    function appendMsg(txt, who='bot'){
+      const d = document.createElement('div'); d.className = 'msg ' + (who==='bot'?'bot':'user'); d.textContent = txt; messages.appendChild(d); messages.scrollTop = messages.scrollHeight;
+    }
+
+    /* ==========================
+       AI Backend call (placeholder)
+       - Recommended: implement server endpoint /api/ai that accepts JSON payload and forwards to OpenAI (or other model)
+       - Client-side direct calls with API keys are discouraged for security reasons.
+       ========================== */
+    async function callAIBackend(payload){
+      // Example: POST to /api/ai which you implement securely on your server
+      // return fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(r=>r.json());
+
+      // For the prototype, we'll simulate a response
+      await new Promise(r=>setTimeout(r,800));
+      return {score: Math.round(Math.random()*40)+60, feedback: 'Good structure. Add a concrete metric to explain impact.'};
+    }
+
+    /* ==========================
+       Community Q&A (local storage)
+       ========================== */
+    function loadQa(){const list = lsGet(QA_KEY,[]); qaList.innerHTML=''; list.reverse().forEach(q=>{
+      const el = document.createElement('div'); el.className='qa-item'; el.innerHTML = `<div><strong>${escapeHtml(q.text)}</strong></div><div class="qa-meta"><div>${new Date(q.time).toLocaleString()}</div><div>•</div><div>${q.votes||0} votes</div></div>`; qaList.appendChild(el);
+    });}
+    postQa.addEventListener('click',()=>{const txt=qaInput.value.trim(); if(!txt) return alert('Write a question'); const list=lsGet(QA_KEY,[]); list.push({text:txt,time:Date.now(),votes:0}); lsSet(QA_KEY,list); qaInput.value=''; loadQa();});
+    loadQa();
+
+    /* ==========================
+       Small utilities
+       ========================== */
+    function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+    /* ==========================
+       Init: load saved resume state
+       ========================== */
+    (function init(){
+      const r = lsGet(RESUME_KEY,null); if(r){resumeInfo.innerHTML = `<div class="tag">${r.name}</div><div class="small">Saved ${new Date(r.time).toLocaleString()}</div>`; resumeScoreFill.style.width='60%';}
+    })();
+
+    /* ==========================
+       Notes:
+       - To enable real AI: implement a secure server endpoint (eg. /api/ai) that calls OpenAI with your API key.
+       - For resume parsing, you can enable PDF.js by adding it to the page and the extractTextFromPDF will attempt to parse text.
+       - Do NOT put your OpenAI API key in client-side JS on production.
+       ========================== */
+  </script>
+
+  <!-- Optional: include PDF.js if you want client-side PDF parsing. Uncomment to enable. -->
+  <!--
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.9.179/pdf.min.js"></script>
+  <script>window.pdfjsLib = window['pdfjs-dist/build/pdf'];</script>
+  -->
+
+</body>
+</html>

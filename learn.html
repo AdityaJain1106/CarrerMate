@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Learn & Plan</title>
+    <style>
+        :root {
+            --bg: #071026;
+            --panel: #0b1226;
+            --muted: #94a3b8;
+            --text: #e6eef8;
+            --accent: #22d3ee;
+            --accent2: #a78bfa;
+            --good: #34d399;
+            --card: #081426
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Segoe UI, Roboto, Arial;
+            background: radial-gradient(800px 600px at 10% 10%, rgba(167, 139, 250, .06), transparent), radial-gradient(900px 700px at 90% 90%, rgba(34, 211, 238, .04), transparent), var(--bg);
+            color: var(--text);
+            min-height: 100vh
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 20px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: grid;
+            place-items: center;
+            color: #041028;
+            font-weight: 800
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.25rem
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        .panel {
+            background: linear-gradient(180deg, #071426, #071826);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 16px;
+            border: 1px solid rgba(255, 255, 255, .03)
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        select,
+        input,
+        button,
+        textarea {
+            font: inherit
+        }
+
+        .control {
+            background: #081427;
+            border-radius: 10px;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, .02);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            border: none;
+            color: #041028;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .03);
+            color: var(--text)
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 16px;
+            margin-top: 12px
+        }
+
+        @media (max-width:1000px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, #071427, #071826);
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, .02)
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .chip {
+            background: #0d2236;
+            padding: 6px 10px;
+            border-radius: 999px;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 10px
+        }
+
+        .rescard {
+            background: #071827;
+            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, .02)
+        }
+
+        .timeline {
+            margin-top: 10px
+        }
+
+        .timeline .step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .02);
+            margin-bottom: 8px
+        }
+
+        .timeline .when {
+            min-width: 70px;
+            font-weight: 700;
+            color: var(--muted)
+        }
+
+        .progress {
+            height: 12px;
+            background: #061627;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .02)
+        }
+
+        .progress .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--good));
+            transition: width .4s ease
+        }
+
+        .checklist {
+            margin-top: 10px
+        }
+
+        .checkitem {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .02);
+            margin-bottom: 8px
+        }
+
+        .status {
+            min-width: 90px;
+            text-align: center;
+            padding: 6px;
+            border-radius: 8px
+        }
+
+        .status.not {
+            background: #071726;
+            color: var(--muted)
+        }
+
+        .status.progress {
+            background: linear-gradient(90deg, #0b2a44, #0a2350);
+            color: var(--muted)
+        }
+
+        .status.done {
+            background: linear-gradient(90deg, #092b24, #063e2b);
+            color: #dff7ea
+        }
+
+        .chat {
+            display: flex;
+            flex-direction: column;
+            height: 420px
+        }
+
+        .messages {
+            flex: 1;
+            overflow: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 10px;
+            border-radius: 10px
+        }
+
+        .msg.user {
+            background: #072034;
+            align-self: flex-end
+        }
+
+        .msg.bot {
+            background: #0a2740
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 8px;
+            padding: 8px;
+            border-top: 1px solid rgba(255, 255, 255, .02)
+        }
+
+        textarea {
+            resize: none;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, .02);
+            background: #071427;
+            color: var(--text)
+        }
+
+        .small {
+            font-size: .85rem;
+            color: var(--muted)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div style="display:flex;gap:12px;align-items:center">
+                <div class="logo">CM</div>
+                <div>
+                    <h1>CareerMate — Phase 2: Learn &amp; Plan</h1>
+                    <div class="muted">Turn saved careers into step-by-step learning blueprints & track progress</div>
+                </div>
+            </div>
+            <div class="controls">
+                <div class="control">
+                    <label for="careerSelect" class="small" style="margin-right:6px">Choose career</label>
+                    <select id="careerSelect"></select>
+                </div>
+                <button class="btn" id="loadCareer">Load Blueprint</button>
+                <button class="btn ghost" id="openFavs">Open saved careers</button>
+            </div>
+        </header>
+
+        <div class="panel">
+            <div class="layout">
+                <main>
+                    <div id="blueprint" class="card">
+                        <h3 id="bpTitle">Select a career to see its learning blueprint</h3>
+                        <div id="bpMeta" class="muted" style="margin-top:6px"></div>
+                        <div id="bpSkills" class="skills" style="margin-top:10px"></div>
+                        <div id="bpTools" style="margin-top:10px"></div>
+                        <div id="bpResources" style="margin-top:12px"></div>
+                        <div id="bpTimeline" style="margin-top:12px"></div>
+                    </div>
+
+                    <div class="card" style="margin-top:12px">
+                        <h4 style="margin:0">📈 Skill Tracker</h4>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                            <div class="small">Track completion for each key skill</div>
+                            <div class="small">Progress: <span id="trackerPct">0%</span></div>
+                        </div>
+                        <div class="progress" style="margin-top:8px">
+                            <div class="fill" id="trackerFill"></div>
+                        </div>
+                        <div id="checklist" class="checklist"></div>
+                    </div>
+
+                    <div class="card" style="margin-top:12px">
+                        <h4 style="margin:0">💾 Notes</h4>
+                        <textarea id="notes" rows="4" placeholder="Personal notes for this career..."
+                            style="width:100%;margin-top:8px"></textarea>
+                        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="saveNotes">Save
+                                Notes</button><button class="btn ghost" id="clearNotes">Clear</button></div>
+                    </div>
+                </main>
+
+                <aside>
+                    <div class="card">
+                        <h4 style="margin:0">📚 Resource Cards</h4>
+                        <div class="resources" id="resourceCards"></div>
+                    </div>
+
+                    <div class="card" style="margin-top:12px">
+                        <h4 style="margin:0">🗓️ Suggested Timeline</h4>
+                        <div class="timeline" id="timelineUI"></div>
+                        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="customize">Customize
+                                this plan</button><button class="btn ghost" id="resetPlan">Reset</button></div>
+                    </div>
+
+                    <div class="card" style="margin-top:12px">
+                        <h4 style="margin:0">🤖 AI Career Chatbot</h4>
+                        <div class="small" style="margin-top:6px">Toggle "Explain Like I’m 12" for simplified answers
+                        </div>
+                        <div style="display:flex;gap:8px;margin-top:8px"><label class="control"><input type="checkbox"
+                                    id="eli12"> ELI12</label><button class="btn ghost" id="suggestQs">Suggest
+                                Qs</button></div>
+                        <div class="chat" style="margin-top:8px">
+                            <div class="messages" id="messages"></div>
+                            <div class="chat-input">
+                                <textarea id="chatInput" rows="2"
+                                    placeholder="Ask anything about this career..."></textarea>
+                                <div style="display:flex;flex-direction:column;gap:6px">
+                                    <button class="btn" id="sendChat">Ask</button>
+                                    <button class="btn ghost" id="saveAnswer">Save answer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAJllwttbZzeKgb03NZMnnKTLfVTzMGbF8",
+            authDomain: "carrer-mate.firebaseapp.com",
+            projectId: "carrer-mate",
+            storageBucket: "carrer-mate.firebasestorage.app",
+            messagingSenderId: "923228049344",
+            appId: "1:923228049344:web:a3b48f5f44f481b2c54225",
+            measurementId: "G-B29H6XPXXF"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        window.firebaseSignIn = async function () {
+            try {
+                const res = await signInWithPopup(auth, provider);
+                console.log('Signed in:', res.user.uid);
+            } catch (err) {
+                console.error('Sign-in error', err);
+                alert('Sign-in failed: ' + err.message);
+            }
+        };
+
+        window.firebaseSignOut = async function () {
+            await signOut(auth);
+            console.log('Signed out');
+        };
+
+        async function getUserDocRef(uid) {
+            return doc(db, 'users', uid);
+        }
+
+        async function saveUserData(uid, patch) {
+            const userDoc = await getUserDocRef(uid);
+            await setDoc(userDoc, patch, { merge: true });
+        }
+
+        async function loadUserData(uid) {
+            const userDoc = await getUserDocRef(uid);
+            const snap = await getDoc(userDoc);
+            return snap.exists() ? snap.data() : null;
+        }
+
+        window.syncSaveProgress = async function (uid, careerId, progressObject) {
+            const p = {};
+            p[`progress.${careerId}`] = progressObject;
+            await saveUserData(uid, p);
+        };
+
+        window.syncLoadProgress = async function (uid, careerId) {
+            const data = await loadUserData(uid);
+            return data?.progress?.[careerId] ?? null;
+        };
+
+        window.syncSaveNotes = async function (uid, careerId, text) {
+            const p = {};
+            p[`notes.${careerId}`] = text;
+            await saveUserData(uid, p);
+        };
+
+        window.syncLoadNotes = async function (uid, careerId) {
+            const data = await loadUserData(uid);
+            return data?.notes?.[careerId] ?? null;
+        };
+
+        window.syncToggleFavorite = async function (uid, careerId) {
+            const userDocRef = await getUserDocRef(uid);
+            const current = (await getDoc(userDocRef)).data() ?? {};
+            const favs = new Set(current.favorites ?? []);
+            if (favs.has(careerId)) favs.delete(careerId); else favs.add(careerId);
+            await updateDoc(userDocRef, { favorites: Array.from(favs) }).catch(async () => {
+                await setDoc(userDocRef, { favorites: Array.from(favs) }, { merge: true });
+            });
+            return Array.from(favs);
+        };
+
+        window.syncGetFavorites = async function (uid) {
+            const data = await loadUserData(uid);
+            return data?.favorites ?? [];
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            window.currentUser = user;
+            console.log('auth change', user?.uid ?? 'signed out');
+            if (user) {
+                loadUserData(user.uid).then(data => {
+                    if (!data) return;
+                    console.log('Loaded user cloud data', data);
+                });
+            }
+        });
+
+        window.firebaseAuth = auth;
+        window.firebaseDB = db;
+    </script>
+
+
+    <script>
+        const careers = [
+            { id: 'ux', career: 'UI/UX Designer', skills: ['Figma', 'Wireframing', 'User Research', 'Prototyping'], tools: ['Figma', 'Adobe XD', 'Notion'], timeline: [{ when: 'Weeks 1-2', goal: 'Basics of UI Design', resource: 'https://www.figma.com/resources/learn-design/' }, { when: 'Weeks 3-4', goal: 'Practice Wireframing', resource: 'https://www.youtube.com/watch?v=9B1E1K3Kf2k' }, { when: 'Weeks 5-8', goal: 'Build a small portfolio project', resource: 'https://www.freecodecamp.org/' }], resources: { beginner: [{ title: 'Figma Basics', url: 'https://www.figma.com/resources/learn-design/', type: 'YouTube/Docs' }, { title: 'Google UX Crash Course', url: 'https://grow.google/uxdesign/', type: 'MOOC' }], intermediate: [{ title: 'UX Research', url: 'https://www.nngroup.com/articles/', type: 'Articles' }, { title: 'Prototyping', url: 'https://www.youtube.com/watch?v=9B1E1K3Kf2k', type: 'YouTube' }], advanced: [{ title: 'Advanced Interaction Design', url: 'https://www.coursera.org/', type: 'MOOC' }] } },
+            { id: 'se', career: 'Software Engineer', skills: ['Programming', 'Data Structures', 'System Design', 'Testing'], tools: ['VSCode', 'Git', 'Node.js'], timeline: [{ when: 'Weeks 1-4', goal: 'Programming fundamentals & small projects', resource: 'https://cs50.harvard.edu/' }, { when: 'Weeks 5-12', goal: 'DSA & Algorithms', resource: 'https://www.geeksforgeeks.org/' }, { when: 'Weeks 13-20', goal: 'Build a full-stack project', resource: 'https://www.youtube.com/playlist?list=PL...' }], resources: { beginner: [{ title: 'CS50', url: 'https://cs50.harvard.edu/', type: 'MOOC' }, { title: 'Intro to JS', url: 'https://www.youtube.com/', type: 'YouTube' }], intermediate: [{ title: 'DSA Course', url: 'https://leetcode.com/', type: 'Practice' }, { title: 'System Design Basics', url: 'https://www.educative.io/', type: 'Course' }], advanced: [] } },
+            { id: 'dm', career: 'Digital Marketer', skills: ['SEO', 'Content', 'Ads', 'Analytics'], tools: ['Google Ads', 'Analytics', 'Canva'], timeline: [{ when: 'Weeks 1-2', goal: 'Basics of Digital Marketing', resource: 'https://learndigital.withgoogle.com/' }, { when: 'Weeks 3-6', goal: 'Run small campaigns', resource: 'https://www.facebook.com/business/learn' }, { when: 'Weeks 7-10', goal: 'Measure & optimize', resource: 'https://analytics.google.com/' }], resources: { beginner: [{ title: 'Google Digital Garage', url: 'https://learndigital.withgoogle.com/', type: 'MOOC' }], intermediate: [], advanced: [] } }
+        ];
+
+        const FAV_KEY = 'cm_favorites_v1';
+        const PROG_KEY = 'cm_progress_v1';
+        const NOTES_KEY = 'cm_notes_v1';
+        function lsGet(k, d = null) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } } function lsSet(k, v) { localStorage.setItem(k, JSON.stringify(v)) }
+
+        const careerSelect = document.getElementById('careerSelect');
+        const loadCareer = document.getElementById('loadCareer');
+        const bpTitle = document.getElementById('bpTitle');
+        const bpMeta = document.getElementById('bpMeta');
+        const bpSkills = document.getElementById('bpSkills');
+        const bpTools = document.getElementById('bpTools');
+        const bpResources = document.getElementById('bpResources');
+        const bpTimeline = document.getElementById('bpTimeline');
+        const resourceCards = document.getElementById('resourceCards');
+        const timelineUI = document.getElementById('timelineUI');
+        const checklist = document.getElementById('checklist');
+        const trackerPct = document.getElementById('trackerPct');
+        const trackerFill = document.getElementById('trackerFill');
+        const notes = document.getElementById('notes');
+        const saveNotes = document.getElementById('saveNotes');
+        const clearNotes = document.getElementById('clearNotes');
+        const openFavs = document.getElementById('openFavs');
+
+        const messages = document.getElementById('messages');
+        const chatInput = document.getElementById('chatInput');
+        const sendChat = document.getElementById('sendChat');
+        const eli12 = document.getElementById('eli12');
+        const suggestQs = document.getElementById('suggestQs');
+        const saveAnswer = document.getElementById('saveAnswer');
+
+        function populateCareerSelect() {
+            careerSelect.innerHTML = '';
+            const favs = lsGet(FAV_KEY, []);
+            if (favs.length) {
+                const optGroup = document.createElement('optgroup'); optGroup.label = 'Saved careers';
+                favs.forEach(id => { const c = careers.find(x => x.id === id); if (c) optGroup.appendChild(new Option(c.career, c.id)); });
+                careerSelect.appendChild(optGroup);
+            }
+            const allGroup = document.createElement('optgroup'); allGroup.label = 'All careers';
+            careers.forEach(c => allGroup.appendChild(new Option(c.career, c.id)));
+            careerSelect.appendChild(allGroup);
+        }
+        populateCareerSelect();
+
+        loadCareer.addEventListener('click', () => {
+            const id = careerSelect.value;
+            if (!id) return alert('Choose a career');
+            const c = careers.find(x => x.id === id);
+            renderBlueprint(c);
+            loadProgress(c.id);
+        });
+
+        openFavs.addEventListener('click', () => { const favs = lsGet(FAV_KEY, []); if (!favs.length) return alert('No saved careers found. Save some from Phase 1 Explorer.'); const name = prompt('Saved careers:\n' + favs.map(id => (careers.find(c => c.id === id) || { career: id }).career).join('\n') + '\n\nEnter career id to load (exact):'); if (!name) return; const c = careers.find(x => x.id === name); if (c) renderBlueprint(c); });
+
+        function renderBlueprint(c) {
+            bpTitle.textContent = c.career;
+            bpMeta.textContent = `${c.skills.length} key skills • Estimated timeline: ${c.timeline[c.timeline.length - 1].when}`;
+            bpSkills.innerHTML = c.skills.map(s => `<span class="chip">${s}</span>`).join(' ');
+            bpTools.innerHTML = '<div class="small" style="margin-top:8px">Tools: </div>' + '<div class="skills" style="margin-top:8px">' + c.tools.map(t => `<span class="chip">${t}</span>`).join(' ') + '</div>';
+            
+            bpResources.innerHTML = '<h4 style="margin:8px 0 6px">Resources (Beginner → Advanced)</h4>';
+            const groups = ['beginner', 'intermediate', 'advanced'];
+            groups.forEach(g => {
+                const list = (c.resources && c.resources[g]) || [];
+                bpResources.innerHTML += `<div style="margin-top:6px"><strong>${g.charAt(0).toUpperCase() + g.slice(1)}</strong></div>`;
+                bpResources.innerHTML += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${list.map(r => `<a class="chip" href="${r.url}" target="_blank">${r.title}</a>`).join('')}</div>`;
+            });
+            
+            bpTimeline.innerHTML = '<h4 style="margin:8px 0 6px">Suggested Timeline</h4>' + '<div class="timeline">' + c.timeline.map(t => `<div class="step"><div class="when">${t.when}</div><div><strong>${t.goal}</strong><div class="small">${t.resource ? `<a href="${t.resource}" target="_blank">Resource</a>` : ''}</div></div></div>`).join('') + '</div>';
+
+            
+            resourceCards.innerHTML = '';
+            const res = [].concat(c.resources.beginner || [], c.resources.intermediate || [], c.resources.advanced || []);
+            res.forEach(r => {
+                const card = document.createElement('div'); card.className = 'rescard';
+                card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:1rem">${r.title}</strong><span class="small">${r.type || ''}</span></div><div class="small" style="margin-top:8px;display:flex;justify-content:space-between;align-items:center"><a href="${r.url}" target="_blank">Open</a><button class="btn ghost" data-url="${r.url}">Start Learning</button></div>`;
+                resourceCards.appendChild(card);
+                card.querySelector('button')?.addEventListener('click', () => window.open(r.url, '_blank'));
+            });
+        }
+
+        function loadProgress(id) {
+            const prog = lsGet(PROG_KEY, {})[id] || { tasks: {} };
+            renderChecklist(id, prog);
+            notes.value = (lsGet(NOTES_KEY, {})[id] || '');
+        }
+
+        function renderChecklist(id, prog) {
+            const c = careers.find(x => x.id === id);
+            if (!c) return;
+            const tasks = c.skills.map(s => ({ key: s, state: prog.tasks[s] || 'not' }));
+            checklist.innerHTML = tasks.map(t => `<div class="checkitem"><div style="flex:1"><strong>${t.key}</strong><div class="small" style="margin-top:6px">Add personal note or mark status</div></div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><select data-skill="${t.key}"><option value="not" ${t.state === 'not' ? 'selected' : ''}>Not started</option><option value="progress" ${t.state === 'progress' ? 'selected' : ''}>In progress</option><option value="done" ${t.state === 'done' ? 'selected' : ''}>Completed</option></select><button class="btn ghost" data-toggle="${t.key}">Quick Toggle</button></div></div>`).join('');
+            
+            checklist.querySelectorAll('select').forEach(sel => sel.addEventListener('change', () => saveTaskState(id)));
+            checklist.querySelectorAll('button[data-toggle]').forEach(b => b.addEventListener('click', (e) => { const key = e.target.dataset.toggle; const sel = checklist.querySelector(`select[data-skill="${key}"]`); if (!sel) return; sel.value = (sel.value === 'done') ? 'not' : 'done'; saveTaskState(id); }));
+            updateTrackerUI(id);
+        }
+
+        function saveTaskState(id) {
+            const sel = checklist.querySelectorAll('select');
+            const obj = {}; sel.forEach(s => obj[s.dataset.skill] = s.value);
+            const store = lsGet(PROG_KEY, {}); store[id] = { tasks: obj }; lsSet(PROG_KEY, store);
+            updateTrackerUI(id);
+        }
+
+        function updateTrackerUI(id) {
+            const store = lsGet(PROG_KEY, {})[id] || { tasks: {} };
+            const c = careers.find(x => x.id === id); if (!c) return;
+            const total = c.skills.length; const done = Object.values(store.tasks).filter(v => v === 'done').length;
+            const pct = Math.round((done / total) * 100);
+            trackerPct.textContent = pct + '%'; trackerFill.style.width = pct + '%';
+        }
+
+        saveNotes.addEventListener('click', () => {
+            const id = careerSelect.value; if (!id) return alert('Select a career');
+            const store = lsGet(NOTES_KEY, {}); store[id] = notes.value; lsSet(NOTES_KEY, store); alert('Notes saved');
+        });
+        clearNotes.addEventListener('click', () => { notes.value = ''; });
+
+        const customize = document.getElementById('customize');
+        customize.addEventListener('click', () => { const id = careerSelect.value; if (!id) return alert('Select a career'); const c = careers.find(x => x.id === id); const newWhen = prompt('Edit last timeline step when (e.g. Weeks 9-12)', c.timeline[c.timeline.length - 1].when); if (newWhen) { c.timeline[c.timeline.length - 1].when = newWhen; renderBlueprint(c); alert('Timeline updated locally (session only)'); } });
+
+        const resetPlan = document.getElementById('resetPlan');
+        resetPlan.addEventListener('click', () => { if (!confirm('Reset timeline edits for this session?')) return; location.reload(); });
+
+        function appendMsg(txt, who = 'bot') { const d = document.createElement('div'); d.className = 'msg ' + (who === 'bot' ? 'bot' : 'user'); d.textContent = txt; messages.appendChild(d); messages.scrollTop = messages.scrollHeight; }
+
+        sendChat.addEventListener('click', () => {
+            const q = chatInput.value.trim(); if (!q) return; appendMsg(q, 'user'); chatInput.value = ''; handleQuery(q);
+        });
+
+        suggestQs.addEventListener('click', () => { const samples = ['What does a UI/UX designer do?', 'How long to become a software engineer?', 'Do I need coding for UI design?']; appendMsg('Try: ' + samples.join(' | '), 'bot'); });
+
+        function handleQuery(q) {
+            const simple = eli12.checked;
+            const lc = q.toLowerCase();
+            let ans = '';
+            if (lc.includes('what does') && lc.includes('ui')) ans = simple ? 'A UI/UX designer makes apps and websites easy and pretty to use. They draw screens, test with people, and fix problems so users are happy.' : 'A UI/UX designer researches users, creates wireframes and prototypes, and iterates on visual and interaction design to ensure usability and satisfaction.';
+            else if (lc.includes('how long') && lc.includes('software')) ans = simple ? 'Usually months to learn basics and 1–2 years with projects to be job-ready.' : 'Typically a few months for fundamentals, 6–12 months of focused learning and projects, and 1–2 years to build industry-ready experience depending on depth.';
+            else if (lc.includes('coding') && lc.includes('ui')) ans = simple ? 'Not always. Basic HTML/CSS helps, but you can design without heavy coding.' : 'Coding isn\'t strictly required for UI design, but knowledge of HTML/CSS and basic front-end concepts helps with collaboration and realistic design decisions.';
+            else ans = simple ? 'Good question — try asking more specifically (e.g., "What skills to learn first?")' : 'I don\'t have a full answer here, but you can ask specific questions like required tools, timeline, or project ideas.';
+            setTimeout(() => appendMsg(ans, 'bot'), 400 + Math.random() * 400);
+        }
+
+        saveAnswer.addEventListener('click', () => {
+            const last = messages.querySelector('.msg.bot:last-child'); if (!last) return alert('No bot answer to save'); const saved = lsGet('cm_saved_answers', []); saved.push({ text: last.textContent, time: Date.now(), career: careerSelect.value || null }); lsSet('cm_saved_answers', saved); alert('Answer saved to local storage');
+        });
+
+        (function init() {
+            const favs = lsGet(FAV_KEY, []);
+            if (favs.length) {
+                const first = favs[0];
+                if (careers.find(c => c.id === first)) { careerSelect.value = first; loadCareer.click(); return; }
+            }
+            if (careers.length) { careerSelect.value = careers[0].id; }
+        })();
+
+    </script>
+</body>
+
+</html>

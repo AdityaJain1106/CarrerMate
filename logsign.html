@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerMate Login</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      width: 340px;
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #4285f4;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 0.5rem 0;
+      width: 100%;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #3367d6;
+    }
+
+    .google-btn {
+      background: white;
+      color: #444;
+      border: 1px solid #ddd;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .google-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .google-btn:hover {
+      background: #f7f7f7;
+    }
+
+    .divider {
+      margin: 1.2rem 0;
+      font-size: 14px;
+      color: #777;
+      position: relative;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: #ddd;
+    }
+
+    .divider::before {
+      left: 0;
+    }
+
+    .divider::after {
+      right: 0;
+    }
+
+    .user-info {
+      margin-top: 1rem;
+      font-size: 14px;
+      color: #333;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>CareerMate Login</h2>
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="password" id="password" placeholder="Password" required />
+
+    <button onclick="firebaseSignUp()">Sign Up</button>
+    <button onclick="firebaseLogin()">Login</button>
+
+    <div class="divider">OR</div>
+
+
+    <button class="google-btn" onclick="firebaseGoogleLogin()">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo" />
+      Sign in with Google
+    </button>
+
+    <button onclick="firebaseSignOut()">Sign Out</button>
+
+    <div class="user-info" id="user-info">Not signed in</div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      GoogleAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+    
+    const firebaseConfig = {
+      apiKey: "AIzaSyAJllwttbZzeKgb03NZMnnKTLfVTzMGbF8",
+      authDomain: "carrer-mate.firebaseapp.com",
+      projectId: "carrer-mate",
+      storageBucket: "carrer-mate.firebasestorage.app",
+      messagingSenderId: "923228049344",
+      appId: "1:923228049344:web:a3b48f5f44f481b2c54225",
+      measurementId: "G-B29H6XPXXF"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    
+    window.firebaseSignUp = async function () {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      try {
+        const res = await createUserWithEmailAndPassword(auth, email, password);
+        document.getElementById("user-info").innerText = `Account created: ${res.user.email}`;
+        window.location.href = "index.html";
+      } catch (err) {
+        alert("Signup failed: " + err.message);
+      }
+    };
+
+    window.firebaseLogin = async function () {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      try {
+        const res = await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById("user-info").innerText = `Logged in as: ${res.user.email}`;
+        window.location.href = "index.html";
+      } catch (err) {
+        alert("Login failed: " + err.message);
+      }
+    };
+
+    window.firebaseGoogleLogin = async function () {
+      const provider = new GoogleAuthProvider();
+      try {
+        const res = await signInWithPopup(auth, provider);
+        document.getElementById("user-info").innerText = `Logged in with Google: ${res.user.email}`;
+        window.location.href = "index.html";
+      } catch (err) {
+        alert("Google Sign-In failed: " + err.message);
+      }
+    };
+
+    window.firebaseSignOut = async function () {
+      await signOut(auth);
+      document.getElementById("user-info").innerText = "Signed out";
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      const infoDiv = document.getElementById("user-info");
+      if (user) {
+        infoDiv.innerText = `Logged in as: ${user.email}`;
+      } else {
+        infoDiv.innerText = "Not signed in";
+      }
+    });
+  </script>
+</body>
+
+</html>
